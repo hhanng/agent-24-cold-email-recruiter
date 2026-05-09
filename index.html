@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold Email to Recruiter — Agent #24</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdf4ef;
+    --accent: #f4c0a8;
+    --accent2: #e8916a;
+    --accent3: #d4704a;
+    --card-bg: #ffffff;
+    --text: #2d1f17;
+    --muted: #7a5a4a;
+    --border: #f0d5c5;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(180,100,60,0.10);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .header-badge {
+    background: var(--accent);
+    color: var(--accent3);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  header p { font-size: 13px; color: var(--muted); }
+
+  .api-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .api-row label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .api-row input {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    width: 240px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .api-row input:focus { border-color: var(--accent2); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent3);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 16px;
+  }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent2);
+  }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  select { cursor: pointer; }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pill {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--muted);
+    user-select: none;
+  }
+  .pill:hover { border-color: var(--accent2); color: var(--accent3); }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent2);
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    color: white;
+    width: 100%;
+    font-size: 15px;
+    padding: 13px;
+    margin-top: 6px;
+    letter-spacing: 0.2px;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-small {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+  }
+  .btn-small:hover { border-color: var(--accent2); color: var(--accent3); background: var(--accent); }
+
+  /* Email client UI */
+  .email-client {
+    background: #f8f2ee;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .email-client-header {
+    background: var(--accent);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff6b6b; }
+  .dot-yellow { background: #ffd93d; }
+  .dot-green { background: #6bcb77; }
+  .email-client-body { padding: 16px; }
+
+  .subject-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .subject-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  #subjectLine {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+    outline: none;
+    cursor: text;
+    font-family: inherit;
+  }
+  #subjectLine:focus { background: rgba(244,192,168,0.2); border-radius: 4px; padding: 2px 4px; }
+
+  .email-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  #emailBody {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre-wrap;
+    min-height: 100px;
+  }
+
+  .email-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .alt-subjects { margin-bottom: 16px; }
+  .alt-subjects h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .alt-subject-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .alt-subject-item span { flex: 1; color: var(--text); }
+  .use-btn {
+    font-size: 11px;
+    color: var(--accent3);
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--accent);
+    border: none;
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .use-btn:hover { opacity: 0.8; }
+
+  .improve-section { margin-bottom: 16px; }
+  .improve-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .improve-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .tips-section { margin-bottom: 0; }
+  .tips-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .tip-num {
+    background: var(--accent);
+    color: var(--accent3);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Saved emails */
+  .saved-section { margin-top: 0; }
+  .saved-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .saved-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    gap: 8px;
+  }
+  .saved-item:hover { border-color: var(--accent2); }
+  .saved-label { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+  .saved-meta { font-size: 11px; color: var(--muted); }
+  .saved-del {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 2px;
+    transition: color 0.15s;
+  }
+  .saved-del:hover { color: #e05050; }
+
+  .empty-state {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #2d1f17;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .placeholder-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .placeholder-state .icon { font-size: 40px; margin-bottom: 12px; }
+  .placeholder-state p { font-size: 14px; line-height: 1.6; }
+
+  .hidden { display: none !important; }
+
+  .output-panel { display: flex; flex-direction: column; gap: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="header-badge">#24 · Career</span>
+    <div>
+      <h1>Cold Email to Recruiter</h1>
+      <p>Personalized, reply-worthy recruiter emails in seconds</p>
+    </div>
+  </div>
+  <div class="api-row">
+    <label for="apiKey">Gemini API Key</label>
+    <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off">
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: Form -->
+  <div class="panel">
+    <h2>Your Info</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="yourName" placeholder="Alex Chen">
+      </div>
+      <div class="form-group">
+        <label>University</label>
+        <input type="text" id="university" placeholder="UC Berkeley">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Your Background <span style="font-weight:400;text-transform:none;letter-spacing:0">(major, skills, key projects — 2-3 sentences)</span></label>
+      <textarea id="background" placeholder="CS junior with experience in React and Python. Built a full-stack internship tracker used by 200+ students. Placed top 10% in HackMIT 2025."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Recruiter Name <span style="font-weight:400">(optional)</span></label>
+        <input type="text" id="recruiterName" placeholder="Sarah Kim">
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" id="company" placeholder="Stripe">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Role You Want</label>
+      <input type="text" id="role" placeholder="SWE Intern Summer 2027">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>How You Found Them</label>
+        <select id="howFound">
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Company website">Company website</option>
+          <option value="Career fair">Career fair</option>
+          <option value="Referral">Referral</option>
+          <option value="GitHub/portfolio">GitHub/portfolio</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Something Specific About Them</label>
+        <input type="text" id="companyNote" placeholder="Loved your AI safety team's recent paper on RLHF">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Goal</label>
+      <div class="pills" id="goalPills">
+        <div class="pill active" data-value="Ask about internship openings">Ask about openings</div>
+        <div class="pill" data-value="Request informational interview">Info interview</div>
+        <div class="pill" data-value="Follow up after applying">Follow up</div>
+        <div class="pill" data-value="Connect after career fair">Post career fair</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tone</label>
+      <div class="pills" id="tonePills">
+        <div class="pill active" data-value="Warm & friendly">Warm &amp; friendly</div>
+        <div class="pill" data-value="Professional & concise">Professional &amp; concise</div>
+        <div class="pill" data-value="Bold & direct">Bold &amp; direct</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="generateBtn" onclick="generateEmail()">
+      Write My Email
+    </button>
+  </div>
+
+  <!-- RIGHT: Output -->
+  <div class="right-col">
+
+    <!-- Output panel (hidden until generated) -->
+    <div class="panel output-panel" id="outputPanel">
+      <div id="placeholderState" class="placeholder-state">
+        <div class="icon">✉️</div>
+        <p>Fill in your details and click <strong>Write My Email</strong> to generate a personalized cold email.</p>
+      </div>
+
+      <div id="outputContent" class="hidden">
+        <h2 style="margin-bottom:14px;">Your Email</h2>
+
+        <div class="email-client">
+          <div class="email-client-header">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+          </div>
+          <div class="email-client-body">
+            <div class="subject-row">
+              <span class="subject-label">Sub:</span>
+              <input type="text" id="subjectLine" placeholder="Subject line...">
+            </div>
+            <div class="email-meta" id="emailMeta">To: Recruiter · From: You</div>
+            <div id="emailBody"></div>
+            <div class="email-stats">
+              <span id="wordCount">0 words</span>
+              <span>·</span>
+              <span id="readTime">~30 sec read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-small" onclick="copyEmail()">Copy email</button>
+          <button class="btn btn-small" onclick="copySubject()">Copy subject</button>
+          <button class="btn btn-small" onclick="downloadTxt()">Download .txt</button>
+        </div>
+
+        <div class="alt-subjects" id="altSubjectsSection">
+          <h3>3 Subject Lines to A/B Test</h3>
+          <div id="altSubjectsList"></div>
+        </div>
+
+        <div class="improve-section">
+          <h3>Quick Improve</h3>
+          <div class="improve-row">
+            <button class="btn btn-small" onclick="improveEmail('shorter')">Shorter</button>
+            <button class="btn btn-small" onclick="improveEmail('personal')">More personal</button>
+            <button class="btn btn-small" onclick="improveEmail('ps')">Add a PS</button>
+          </div>
+        </div>
+
+        <div class="tips-section">
+          <h3>Response Rate Tips</h3>
+          <div id="tipsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Saved emails -->
+    <div class="panel saved-section">
+      <h3>Saved Emails</h3>
+      <div id="savedList"></div>
+    </div>
+
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // State
+  let currentEmail = { subject: '', body: '', tips: [], altSubjects: [] };
+  let emailGoal = 'Ask about internship openings';
+  let tone = 'Warm & friendly';
+
+  // Init API key from localStorage
+  const apiKeyInput = document.getElementById('apiKey');
+  apiKeyInput.value = localStorage.getItem('gemini_api_key') || '';
+  apiKeyInput.addEventListener('input', () => {
+    localStorage.setItem('gemini_api_key', apiKeyInput.value.trim());
+  });
+
+  // Pill selection
+  document.getElementById('goalPills').addEventListener('click', e => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    document.querySelectorAll('#goalPills .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    emailGoal = pill.dataset.value;
+  });
+
+  document.getElementById('tonePills').addEventListener('click', e => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    document.querySelectorAll('#tonePills .pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    tone = pill.dataset.value;
+  });
+
+  // Main generate
+  async function generateEmail() {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey) { showToast('Please enter your Gemini API key'); return; }
+
+    const name = document.getElementById('yourName').value.trim();
+    const university = document.getElementById('university').value.trim();
+    const background = document.getElementById('background').value.trim();
+    const recruiterName = document.getElementById('recruiterName').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const role = document.getElementById('role').value.trim();
+    const howFound = document.getElementById('howFound').value;
+    const companyNote = document.getElementById('companyNote').value.trim();
+
+    if (!name || !university || !background || !company || !role) {
+      showToast('Please fill in name, university, background, company, and role');
+      return;
+    }
+
+    const prompt = `Write a cold email from ${name} (${university}) to a recruiter${recruiterName ? ' named ' + recruiterName : ''} at ${company} about ${role} opportunities. Goal: ${emailGoal}. Tone: ${tone}.
+
+About the sender: ${background}
+How they found the company: ${howFound}
+Something specific about the company: ${companyNote || 'N/A'}
+
+Rules:
+- Subject line must be under 8 words and specific (not 'Internship Inquiry')
+- Opening line must NOT be 'My name is...' or 'I am reaching out because...'
+- Be specific about the company — use the detail they provided
+- Keep it under 150 words — recruiters skim
+- End with one clear, easy ask
+- Sound like a real person, not a template
+- No desperate language
+
+Return JSON:
+{
+  "subjectLine": "Compelling subject line",
+  "emailBody": "Full email body with \\n\\n for paragraph breaks",
+  "altSubjects": ["Alt subject 1", "Alt subject 2", "Alt subject 3"],
+  "tips": ["Cold email tip 1", "Tip 2", "Tip 3"]
+}
+Return only JSON, no markdown.`;
+
+    setLoading(true);
+
+    try {
+      const data = await callGemini(apiKey, prompt);
+      currentEmail = {
+        subject: data.subjectLine || '',
+        body: data.emailBody || '',
+        altSubjects: data.altSubjects || [],
+        tips: data.tips || []
+      };
+      renderOutput(recruiterName, company);
+      saveEmail(company, role, currentEmail);
+      showToast('Email generated!');
+    } catch (err) {
+      showToast('Error: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function improveEmail(type) {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey) { showToast('Please enter your Gemini API key'); return; }
+    if (!currentEmail.body) { showToast('Generate an email first'); return; }
+
+    let prompt;
+    if (type === 'shorter') {
+      prompt = `Trim this cold email to under 100 words while keeping the key ask and personal touch.\n\nEmail: ${currentEmail.body}\n\nReturn JSON: { "emailBody": "trimmed email" }`;
+    } else if (type === 'personal') {
+      const company = document.getElementById('company').value.trim();
+      const companyNote = document.getElementById('companyNote').value.trim();
+      prompt = `Make this cold email more personal and specific about ${company}. Add or strengthen references to: "${companyNote}". Keep it under 150 words.\n\nEmail: ${currentEmail.body}\n\nReturn JSON: { "emailBody": "improved email" }`;
+    } else if (type === 'ps') {
+      const name = document.getElementById('yourName').value.trim();
+      prompt = `Add a memorable, genuine PS line to this cold email from ${name}. The PS should be one sentence that adds personality or a specific detail.\n\nEmail: ${currentEmail.body}\n\nReturn JSON: { "emailBody": "email with PS appended" }`;
+    }
+
+    setLoading(true);
+    try {
+      const data = await callGemini(apiKey, prompt);
+      currentEmail.body = data.emailBody || currentEmail.body;
+      document.getElementById('emailBody').textContent = currentEmail.body;
+      updateStats();
+      showToast(type === 'shorter' ? 'Email trimmed!' : type === 'personal' ? 'Made more personal!' : 'PS added!');
+    } catch (err) {
+      showToast('Error: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function callGemini(apiKey, prompt) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.85 }
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err?.error?.message || `API error ${res.status}`);
+    }
+    const json = await res.json();
+    const text = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const clean = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    return JSON.parse(clean);
+  }
+
+  function renderOutput(recruiterName, company) {
+    document.getElementById('placeholderState').classList.add('hidden');
+    document.getElementById('outputContent').classList.remove('hidden');
+
+    document.getElementById('subjectLine').value = currentEmail.subject;
+    document.getElementById('emailBody').textContent = currentEmail.body;
+
+    const metaName = recruiterName ? `To: ${recruiterName} @ ${company}` : `To: Recruiter @ ${company}`;
+    document.getElementById('emailMeta').textContent = metaName + ' · From: You';
+
+    updateStats();
+
+    // Alt subjects
+    const altList = document.getElementById('altSubjectsList');
+    altList.innerHTML = '';
+    (currentEmail.altSubjects || []).forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'alt-subject-item';
+      div.innerHTML = `<span>${escHtml(s)}</span><button class="use-btn" onclick="useSubject(this, '${s.replace(/'/g, "\\'")}')">Use</button>`;
+      altList.appendChild(div);
+    });
+
+    // Tips
+    const tipsList = document.getElementById('tipsList');
+    tipsList.innerHTML = '';
+    (currentEmail.tips || []).forEach((t, i) => {
+      const div = document.createElement('div');
+      div.className = 'tip-item';
+      div.innerHTML = `<span class="tip-num">${i + 1}</span><span>${escHtml(t)}</span>`;
+      tipsList.appendChild(div);
+    });
+  }
+
+  function updateStats() {
+    const body = document.getElementById('emailBody').textContent;
+    const words = body.trim().split(/\s+/).filter(Boolean).length;
+    const secs = Math.round(words / 238 * 60);
+    document.getElementById('wordCount').textContent = words + ' words';
+    document.getElementById('readTime').textContent = secs < 60 ? `~${secs} sec read` : `~${Math.round(secs/60)} min read`;
+  }
+
+  function useSubject(btn, subject) {
+    document.getElementById('subjectLine').value = subject;
+    currentEmail.subject = subject;
+    showToast('Subject updated!');
+  }
+
+  function copyEmail() {
+    const subject = document.getElementById('subjectLine').value;
+    const body = document.getElementById('emailBody').textContent;
+    navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`).then(() => showToast('Email copied!'));
+  }
+
+  function copySubject() {
+    navigator.clipboard.writeText(document.getElementById('subjectLine').value).then(() => showToast('Subject copied!'));
+  }
+
+  function downloadTxt() {
+    const subject = document.getElementById('subjectLine').value;
+    const body = document.getElementById('emailBody').textContent;
+    const company = document.getElementById('company').value.trim() || 'company';
+    const blob = new Blob([`Subject: ${subject}\n\n${body}`], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `cold-email-${company.toLowerCase().replace(/\s+/g, '-')}.txt`;
+    a.click();
+  }
+
+  function setLoading(on) {
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = on;
+    btn.innerHTML = on ? '<span class="loading-spinner"></span>Writing...' : 'Write My Email';
+  }
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // Saved emails
+  function saveEmail(company, role, email) {
+    let saved = getSaved();
+    saved.unshift({ company, role, subject: email.subject, body: email.body, altSubjects: email.altSubjects, tips: email.tips, ts: Date.now() });
+    saved = saved.slice(0, 5);
+    localStorage.setItem('cold_email_saved', JSON.stringify(saved));
+    renderSaved();
+  }
+
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem('cold_email_saved') || '[]'); } catch { return []; }
+  }
+
+  function renderSaved() {
+    const saved = getSaved();
+    const el = document.getElementById('savedList');
+    if (!saved.length) {
+      el.innerHTML = '<div class="empty-state">No saved emails yet.<br>Generated emails are saved automatically.</div>';
+      return;
+    }
+    el.innerHTML = '';
+    saved.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'saved-item';
+      const d = new Date(s.ts);
+      const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      div.innerHTML = `
+        <div style="flex:1;min-width:0;">
+          <div class="saved-label">${escHtml(s.company)} — ${escHtml(s.role)}</div>
+          <div class="saved-meta">${dateStr}</div>
+        </div>
+        <button class="saved-del" onclick="deleteSaved(event,${i})">×</button>
+      `;
+      div.addEventListener('click', (e) => {
+        if (e.target.classList.contains('saved-del')) return;
+        loadSaved(i);
+      });
+      el.appendChild(div);
+    });
+  }
+
+  function loadSaved(i) {
+    const saved = getSaved();
+    const s = saved[i];
+    if (!s) return;
+    currentEmail = { subject: s.subject, body: s.body, altSubjects: s.altSubjects || [], tips: s.tips || [] };
+    document.getElementById('company').value = s.company;
+    document.getElementById('role').value = s.role;
+    renderOutput('', s.company);
+    showToast('Email loaded!');
+  }
+
+  function deleteSaved(e, i) {
+    e.stopPropagation();
+    let saved = getSaved();
+    saved.splice(i, 1);
+    localStorage.setItem('cold_email_saved', JSON.stringify(saved));
+    renderSaved();
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Init
+  renderSaved();
+</script>
+</body>
+</html>
